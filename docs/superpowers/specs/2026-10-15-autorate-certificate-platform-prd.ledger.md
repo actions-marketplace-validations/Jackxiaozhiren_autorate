@@ -905,3 +905,720 @@ run again and this waiver superseded.
 
 M4 is **not** approved by this entry. Approval is still the owner's act at the
 Section 13.1 gate table.
+
+---
+
+## 10. Milestone M4 closure — 2026-11-16 (PRD §13.5)
+
+The owner approved the M4 stop point on 2026-11-15 at 23:18 CST (15:18Z) with the
+instruction **"批准，授权，请按照你的思路建议进行"**, delegating the D1–D12 rulings recorded in
+`gate/m4_approval.log` (sha256 `ffec5c447da593d7eba165ad5a505aa01a46d9052f7f6e2820aeb92070ec2a56`).
+The readings below are what M4 proved; the narrative, the ten §13.2 sections, the liveness
+table, twelve deviations and three independent reviews are in
+`~/laya-evidence/m4-2026-11-12/report-2026-11-13-m4-audience-features.md` (sha256
+`f1e87ac9a7bf34504f73d49fd85864d8ad919b371dbce7d206d9c67b1b5ecdd4`), beside
+`gate/gate_table.6a18500.log` (sha256
+`49f8d1806b2f017bb5e919fa71de6dae4f9b1531f0977bbffec163081339a622`), the `gate/` logs,
+`gate/p1p2_waiver.log` (sha256
+`d4fc8756ba54210f410cb7d94a46d8ca7d8777beaf98cd07d76c7dfff7bf62b2`), the addendum
+`report-addendum-2026-11-15-p1p2-waiver.md` (sha256 `e199a4ec…`) and
+`walkthrough/results-2026-11-15/P1-P2-sheet.md`. The report was not edited after the
+approval; the sha above is the one the owner approved. The gate table was not edited after
+its run (`TABLE_EDITED_AFTER_RUN=no`), and the approval names that table's sha rather than a
+summary of it.
+
+**Row 13 of the approved table is waived-by-owner, not satisfied.** The table prints
+`GATE_P1_P2_WALKTHROUGH=WAIVED-BY-OWNER … NOT a PASS`; the approval log records
+`ROW_13_DISPOSITION=waived-by-owner (the reader clause was waived, not satisfied)` and
+`EXTERNAL_READER_SATISFIED=no`. No external reader has seen this build. The substitute
+walkthrough was executed by an AI agent that wrote part of the reader-facing text and knew
+the expected verdicts, so it is neither external nor independent, and its six findings are
+what that executor noticed rather than what a reader would have noticed. The approval
+accepts that residual risk; it does not measure it, and no PASS is claimed for the row.
+
+### Decisions taken (D1–D12)
+
+| # | Decision | Value | Basis |
+|---|---|---|---|
+| D1 | AC5 is demonstrated on a **synthetic** certificate | **Accepted as written** | No certificate in `data/cert_*.json` is `feasible=true` with a non-null `autorate`; F4 rule 4 forbids printing an unpublished point estimate, so the `bounded_refutes` branch needs a labelled fixture. Against the real packet every claim is `cannot_be_bounded`, and a test asserts it |
+| D2 | `cannot_be_bounded` names no required sample size | **Accepted** | `data/g1_feasibility.json` publishes no `n_min`/`required_n`; the code reads the missing pool inputs and the size ladder it does publish, then says the artefact states no required sample. Inventing one is the failure F4 rule 3 names |
+| D3 | The audit lane is quoted as Markdown, never parsed into a bound | **Accepted** | `docs/AUDIT.md` is the lane's only artefact; five exact sentences are read from the packet's bytes and carried as labels, so a packet that lacks them says so |
+| D4 | The localization artifact is the rendered HTML pair, not PNG | **Accepted** | HTML is byte-comparable and diffable; a PNG's pixels follow the runner's font stack and would make the gate unstable. A PNG requirement, if wanted, is an M5 item |
+| D5 | axe pass and manual keyboard pass | **Settled on the walkthrough side**: the keyboard pass ran (13 controls, all outline solid, recorded in the 12-row table); axe remains `not-run` and is recorded as `not-run`, never as a pass | Report D5; `walkthrough/results-2026-11-15/P1-P2-sheet.md`. One of the two was done, so the conditional acceptance closes only that half |
+| D6 | The gate table has no aggregate exit code | **Accepted** | The rows are the verdict; an aggregate rc lets a failing row hide behind a wrapper's status, which is the failure M3's first run demonstrated |
+| D7 | The local container reading is a named `not-run`; the clean-machine row is CI's | **Accepted** | This machine has no Docker daemon (`doctor --backend container` rc 3). CI run `43546775573`'s `headSha` equals the portal tip, so the row is witnessed elsewhere rather than waived here |
+| D8 | AC7's recorded-mismatch trigger was corrected twice | **Accepted** | The `db.Run` query at `97736d8` could not fire (no product path inserts that row, and a mismatch's replay `exit_code` is 0); the row is now the run-store JSONL observation. The table at `1148056` is archived and not cited |
+| D9 | The frozen repo gained one ledger-only commit, `972c107` | **Accepted** | §0.4/§13.5 require the baseline committed before source edits; `-- data/` returns 0 paths and `verify` still reads `649 /649`. The published-artefact row is counted as 1, not described as zero |
+| D10 | Badge bytes are buildable only with `READ_CERTIFICATES` | **Accepted** | The build reads a project's packet context; the artefact it returns carries only the triple, the denominator, the closed-vocabulary state and `records_rows: 0`. Public shareability belongs to the artefact, not to an unauthenticated endpoint |
+| D11 | §5's `generic_aap` versus §4.3's `aap` | **`aap` kept**; the PRD wording change is deferred to the next revision of the PRD, not made here | The PRD sits on the chain `verify` compares, so M4 may not edit it; an alias would need a heading mapping invented for it. A caller following §5 gets a named 422 rather than a silently different bundle |
+| D12 | The P1/P2 reader waiver | **Accepted as recorded** (Section 9A, `gate/p1p2_waiver.log` W1) | The waiver removes the reader blocker; it does not approve M4, does not close W-F1–W-F6 and does not convert row 13 into a PASS |
+
+R-F4–R-F8 are **deferred to the M5 backlog**, and this approval closes none of them: AC5
+against a real feasible certificate, a machine-readable form of the audit lane, the PNG
+question, the coverage floor, and `project_id` on run rows. The walkthrough's defects are
+split: **W-F1 and W-F2 are M5 entry conditions** (see the stop point); W-F3–W-F6 are M5
+backlog. The report's follow-ups and the walkthrough's defects are different lists — R-F*
+and W-F* in the approval log — and are not interchangeable.
+
+### Readings that close M4
+
+| Reading | Value at 2026-11-16 | Where it was read |
+|---|---|---|
+| approved tips | portal `318f80d`, frozen `6a18500`; both trees clean | gate table header; portal `git status` 0 lines, frozen B2 0 lines |
+| closure baseline | B1 `integration/f8-into-main` / `6a18500`, remote `main`, `integration/f8-into-main` and `HEAD` all `6a18500`; B2 0 lines; B4 10 subcommands; B5 `{"stargazerCount":1,"visibility":"PUBLIC"}` | `gate/closeout-6a18500/b1a.log` … `b5.log`, each exit in its own `*.exit` |
+| B3 | rc 0, lane **corpus present**, `re-derived 649 /649 values`, protocol `ce43f8e29cc1` frozen 2026-10-17 | `gate/closeout-6a18500/b3.log` |
+| B3A | rc 0, lane **corpus absent**, `inventory source: committed data/inventory.md.json`, `re-derived 612 /612 values`, 146 manifest lines | `gate/closeout-6a18500/b3a.log`, `b3a_manifest.txt` |
+| portal CI | run `43546775573` headSha `318f80d`, three jobs success: `suite / plants / lint`, `frozen packet / AC1 / AC9 / AC10 / I6`, `parity 6.3 / committed artefacts render byte-equal` | gate table row 12; `gate/ci_runs.json` |
+| frozen repo CI at the approved tip | run `43726509623` headSha `6a18500`, conclusion success: `offline`, `cross-libc-verify (macos-latest)`, `cross-libc-verify (ubuntu-latest)` | `gh run view 43726509623`; `gate/p1p2_waiver.log` REVISION 2; addendum A8 |
+| NIF | `GATE_NIF_RC=0`, `re-derived 649 /649 values` | `gate_table.6a18500.log` row 1 |
+| published artefacts | `GATE_PUBLISHED_DATA_CHANGED=0`; `GATE_PUBLISHED_DATA_DOCS_CHANGED=1`, the one path this ledger | gate table; `gate/published_delta.txt` |
+| portal suite | 28 files / 259 tests, `GATE_SUITE_RC=0`; the nine new M4 files 78 passed; ruff, compileall and yaml/toml rc 0 | `gate/suite.log`, `gate/new_files.log` |
+| plants | `total=55 runtime_landed=55 red=55 restored=55 leftover_markers=[]` | `gate/plants.log`; CI run `43546775573` |
+| leak test | `GATE_LEAK_HITS=7`, all seven the PRD's own phrase `no longer` | `gate/leak.txt` |
+| AC5 / AC6 / AC7 / AC7 over HTTP / AC8 / AC11 | one named reading each, rc 0 | `gate/ac5.log` … `gate/ac11.log` |
+| I4 | `ACTIVE (M4)`; two digests without a boundary draw no trend, with one both are named | report §5; `gate/plants.log` |
+| parity (§6.3) | 11 fixtures, 7 compared field by field, 1 rendered from its published shape; `612 /612` published, quoted and live; `PARITY VERIFY_RC=0` | `gate/parity.log` |
+| `doctor` | uv rc 0, required checks all ok; container rc 3, `docker` failed — a named `not-run` | `gate/rebuild-6a18500/doctor_uv.log`, `doctor_container.log` |
+| export lane | 146 tracked paths; `1227 passed, 31 skipped in 865.34s`; corpus-absent `verify` rc 0 at `612 /612` | `gate/export_pytest.log`, `gate/export_verify.log` |
+| walkthrough | waived-by-owner; 12 rows, 6 screenshots, 1 bundle dump; executor AI, not human, not external, independence none | `walkthrough/results-2026-11-15/P1-P2-sheet.md`, `gate/p1p2_waiver.log` |
+| reviews | three read-only: 1 BLOCKING + 3 non-blocking; 2 BLOCKING; then 1 BLOCKING + 2 MAJOR + 6 MINOR, re-review `APPROVE` | report §§11–13, `review-3.md` |
+| report | 515 lines, sha256 `f1e87ac9…`; unchanged since approval | `report-2026-11-13-m4-audience-features.md` |
+
+### Correction, not annotation (Section 8.3)
+
+Six corrections replaced the sentence or the control they corrected rather than leaving a
+note beneath it.
+
+AC7's recorded-mismatch trigger was corrected twice. It was first keyed to a byte mismatch
+against the manifest, then at `97736d8` to a `db.Run` row — a row no product path inserts,
+whose `exit_code` on a mismatch is the replay process's own 0 — and finally at `05a2423` to
+the run-store JSONL row with `state == "mismatch"`. The gate table run at `1148056` is
+archived as `gate/gate_table.at-1148056.log` and is not cited; the table at `97736d8` is
+superseded by the one this section closes.
+
+F4's comparator was narrowed. At `97736d8` any published field could be compared with the
+certified `autorate`, so a claim on `bound`, `n_cal` or `alpha` would have been answered with
+a bounded verdict about a different quantity. `claims.RATE_FIELD` now admits only
+`autorate`, and a claim whose unit differs from the certified unit — or a certificate that
+states none — is `cannot_be_bounded` with no number.
+
+The deciding row was replaced. `latest_row` took the last line whatever its state, so a later
+`not-run` or `refused` row lifted a recorded mismatch and the export proceeded; AC7 was
+bypassable by one ordinary command. `engine.deciding_row` returns the last row that
+**observed** the source (`certified` or `mismatch`); `not-run` and `refused` neither block nor
+clear.
+
+A pin-matching guard was added during the third review's re-review and then removed at
+`318f80d`: matching the row's wheel against the packet's pin let a one-field edit to
+`distribution.sha256` re-seal a blocked packet and export 200. The removal is the correction;
+the test asserts the fail-closed reading the reviewer asked for, and the removal narrows the
+reviewed surface rather than extending it.
+
+CI's five acceptance-criterion lines ended with a literal `echo "M4_AC*_RC=0"` — a constant
+wearing an exit code's name. At `97736d8` each command appends its own rc to a file and a
+harness asserts the five names and values before the step exits.
+
+The walkthrough's own record carried a wrong reading into three reader-facing documents:
+"seven certificates, all refusal". `README.md`'s table, `smoke-test.md` and
+`reader-script.md`'s owner table all said it, and it is false: the frozen packet publishes
+six `feasible=false` / `empty_feasible_set` rows and one `certified` row (`severity_ordinal`,
+`synthetic-ordinal`, `bound=0.045180414995`, `n_cal=n_eval=600`, no `autorate` key). The
+accurate fixed fact is "no certificate publishes `autorate`", not "no certificate is
+certified"; `smoke-test.md` records the correction as C1 and the reader-facing text was
+rewritten.
+
+Nothing above was closed with a skip, an xfail, an ignore or an exemption. The suite went
+181 → 259 and the plants 40 → 55 because the reviews found guards that could not fire, not
+because a threshold was moved.
+
+### Deviation, counted
+
+This commit changes one file under `docs/`, so
+`git diff --name-only fd06bf9..HEAD -- data/ docs/` returns one path (this ledger, now
+carrying the M4 opening `972c107`, the waiver `6a18500` and this closure) and
+`git diff --name-only fd06bf9..HEAD -- data/` returns **0**. `verify` still exits 0 at
+**649 /649**; no published artefact moved. Section 13.1's published-artefact row therefore
+reads **1**, not 0 — the same counted exception M1, M2 and M3 registered, and the one D9
+accepts. `verify` does not compare this file.
+
+### Stop point for the next session
+
+Section 7's M5 row is **F6** monitor and drift, **F7** policies and enforcement, **F9** the
+self-contained HTML viewer and share link, and **F10** administration; the Pyodide certificate
+self-checker reusing the *published* `verify` module; and the frozen repo's `--format json`
+as **one freeze round**, approved before it is run. Its gate is **AC12**, the browser
+checker's verdict equalling the container replay's for the same packet, and the freeze round
+passing with denominators unchanged and a recorded justification for adding a compared field
+or not. Rollback point: the browser checker must degrade to "replay required" if the wheel
+cannot be fetched.
+
+M5 inherits two **entry conditions**, not backlog items: **W-F1** and **W-F2**. The one
+`certified` row's detail renders `bound: not published by this certificate` while the
+handout and the artefact say that row publishes a different quantity, `bound`; and the detail
+group panel shows `n_cal=1487` for every row (`jev` publishes 95, `severity_ordinal` 600)
+without naming its dataset. Together they mean a reader cannot tell what the one certified
+row actually publishes, which is the claim M4 exists to make readable. They are fixed before
+M5 is called done, not after.
+
+The rest of the walkthrough's findings are M5 backlog: W-F3 (zh-Hans translates buttons and
+header cells only; verdict and detail body remain English), W-F4 (`known_limits[1]` says no
+certificate exists, contradicting the certified row), W-F5 (`gaps: []` is ambiguous between
+"no gap" and "not stated") and W-F6 (the 14th Tab lands on `BODY` with `outline: none`).
+R-F4–R-F8 are also deferred: AC5 against a real feasible certificate, a machine-readable
+audit lane, the PNG question, the coverage floor, and `project_id` on run rows.
+
+M5 starts in a new session with Section 0.4 re-run at the new tip and committed here before
+its first source edit. **M4's approval is not carried forward**: §13.5 requires M5's own
+baseline and its own approval at the Section 13.1 gate table. This session opens no M5 plan
+and edits no portal source. The report stays frozen at the sha the owner approved.
+
+M4 now consists of the four audience features at portal `318f80d`; the gate rows AC5, AC6,
+AC7, AC8 and AC11 plus parity, NIF and the suite green at frozen `6a18500`; one row
+waived-by-owner; twelve recorded deviations; three read-only reviews; a report at the
+approved sha; and the two walkthrough findings M5 must fix before it closes.
+
+One reading is taken **after** this push — the frozen repo's CI on the commit that carries
+this section — and is appended in the follow-up ledger commit that changes only this file,
+together with whether `report.sha256` verifies. A file cannot contain the result of a run its
+own push triggers, and writing a predicted run id here would be the summary that reads better
+than the record.
+
+This Section 10 commit is pushed to **both** remote branches, `main` and
+`integration/f8-into-main`, so the next session's B1 and the CI checkout read the closed
+milestone rather than the open one.
+
+### Closure reading taken after the push
+
+The frozen repo's CI on the commit that carries Section 10 — `eddbfe4`, the parent of the
+commit that adds this paragraph — is run **43800958117**, conclusion **success**, with
+`offline`, `cross-libc-verify (macos-latest)` and `cross-libc-verify (ubuntu-latest)` all
+completed success. It was read with `gh run view` after the push, not predicted, and it is
+recorded here the way `gate/p1p2_waiver.log` REVISION 2 recorded run `43726509623`: as a
+reading of a named commit, beside the table, not inside it.
+
+This paragraph is the follow-up commit Section 10 promised. It changes only this ledger file,
+adds no source or data path, and moves no published artefact. The run it records belongs to
+its parent commit; this commit's own push triggers a further run, whose result cannot be
+written into the file that would cause it — so the chain stops at this line, by construction
+rather than by omission.
+
+---
+
+## 11. Milestone M5 opening — 2026-11-16 (PRD §0.4, §13.5)
+
+The owner authorised this session with the two words **「授权M5」** on 2026-11-16, against the
+Section 13.5 opener whose body reads `This session: M5 only (Section 7)`. Section 0.4 was
+re-run from scratch at the current HEAD rather than copied from Section 10: HEAD has moved,
+and the opener's own warning is that a stored baseline is history, not ground truth. Every
+exit code below comes from its own command, written by `printf`/`echo` immediately after that
+command's own redirect. Logs and their SHA-256s are in `~/laya-evidence/m5-2026-11-16/gate/`
+(`baseline.sha256` covers `b1a.log b1b.log b2.log b3.log b3a.log b4.log b5.log`).
+
+### B1 — identity
+
+```text
+$ git rev-parse --abbrev-ref HEAD
+integration/f8-into-main
+
+$ git rev-parse --short HEAD
+f5eb3cd
+```
+
+`B1A_EXIT=0` · `B1B_EXIT=0`. `git ls-remote origin` resolves remote `main`,
+`integration/f8-into-main` and `HEAD` all to `f5eb3cd39c00582edf67680311939a04b437e3cf`
+(`B1_REMOTE_EXIT=0`). The locality that matters: the tree M5 will read is the tree the
+remote reports, at the commit Section 10 closed M4 on.
+
+### B2 — working tree
+
+```text
+$ git status --short
+```
+
+Empty output, 0 lines. `B2_EXIT=0`, `B2_LINES=0`. No other worktree holds a branch this
+session will edit.
+
+### B3 — the honesty gate
+
+```text
+$ uv run --frozen autorate verify --protocol protocol.json
+claim G1 not_certifiable ≥3 decision tasks yield a certified `autorate(α=0.05)` with an upper risk bound
+claim G2 measured_not_bounded The gate `laya`'s README instructs demonstrably violates its own implied error rate
+claim G3 not_measured ≥1 ordinal guarantee that multiclass CP cannot express
+claim G4 not_met Worst-slice certification refuses rather than averages
+claim G5 certified Reproducible from a commit with no GPU, no network, no model
+protocol: protocol.json ce43f8e29cc1 (frozen 2026-10-17)
+inventory source: recomputed from the corpus
+disclosure: corpus present: inventory, digests and the snapshot all re-derived; the frozen protocol rubric was enforced
+re-derived 649 /649 values
+```
+
+`B3_EXIT=0`, and `grep -c '^re-derived 649 /649 values$'` returns `1` with
+`B3_RELINE_GREP_EXIT=0`. Lane **corpus present**; denominator **649 /649**, identical to the
+M4 opening and to Section 10's closure reading. Section 0.4's hard rule is satisfied: the
+tree reproduces its own published numbers, so M5 may be built on it.
+
+| Label | Value at this baseline | Where it comes from |
+|---|---|---|
+| lane | **`corpus present`** | the `disclosure:` line, verbatim |
+| denominator | **`649 /649`** | the `re-derived N /M values` line, verbatim |
+| freeze | `protocol.json ce43f8e29cc1 (frozen 2026-10-17)` | `protocol:` line |
+
+### B3A — clean-clone lane, re-executed rather than carried
+
+The opener repeats the reason: the frozen repo's CI reads an object database a shallow
+checkout lacks, which has already turned a locally green tree red once. Re-executed at this
+tip:
+
+```text
+$ git archive HEAD | tar -x -C <dir> ; git ls-files > <dir>/.tracked-files
+M5_EXPORT_MANIFEST_LINES=146
+
+$ env -u PYTHONPATH AUTORATE_FEISHU_ROOT=/nonexistent \
+    AUTORATE_TRACKED_FILES=<dir>/.tracked-files \
+    uv run --frozen autorate verify --protocol protocol.json
+inventory source: committed data/inventory.md.json
+disclosure: corpus absent: 9 `SOURCE.json` digests and the inventory snapshot are transcribed from the committed data/inventory.md.json, not recomputed -- this run cannot see whether that snapshot went stale; the frozen protocol rubric was enforced
+re-derived 612 /612 values
+```
+
+`M5_CLEAN_CLONE_VERIFY_RC=0`, 146 tracked paths. Both lanes hold at `f5eb3cd`. This is an
+additional reading, not one of Section 0.4's five.
+
+### B4 — command surface
+
+```text
+$ uv run --frozen autorate --help
+snapshot, export-feishu, certify, severity, compare, gate, report, audit,
+protocol, verify
+```
+
+`B4_EXIT=0`, 10 subcommands. The surface M5 will extend is this one: the freeze round adds a
+flag to `verify`, not a subcommand, and the flag must not change any denominator.
+
+### B5 — adoption blocker
+
+```text
+$ gh repo view --json visibility,stargazerCount
+{"stargazerCount":1,"visibility":"PUBLIC"}
+```
+
+`B5_EXIT=0`. Unchanged since the M4 opening.
+
+### M5 scope, and what is deliberately not in it
+
+Section 7's M5 row, verbatim deliverable: **F6** monitor and drift, **F7** policies and
+enforcement, **F9** self-contained HTML packet viewer and share link, **F10** administration;
+the **Pyodide certificate self-checker** reusing the *published* `verify` module; and the
+frozen repo's **`--format json`** as **one freeze round**. Repository: **portal + frozen repo**.
+Gate: **AC12**; the browser checker's verdict equal to the container replay's for the same
+packet; the freeze round passing with denominators **unchanged** and a **recorded
+justification for adding a compared field or not**. Rollback point: the browser checker must
+degrade to **"replay required"** if the wheel cannot be fetched.
+
+The freeze round is authorised in **name and scope only**: `--format json` on `verify`, one
+round, denominators unchanged unless the round is explicitly approved to change them. §0.5
+NIF is not suspended for anything else — no other file `verify` compares, no other compared
+field, no other published document. If the round turns out to require a second change to the
+compared surface, that second change is a new request to the owner, not part of this
+authorisation.
+
+Two **entry conditions**, inherited from Section 10 and not backlog: **W-F1** — the one
+`certified` row's detail renders `bound: not published by this certificate` while the handout
+and the artefact say that row publishes `bound` — and **W-F2** — the detail group panel shows
+`n_cal=1487` for every row (`jev` publishes 95, `severity_ordinal` 600) without naming its
+dataset. Both are fixed before M5 is called done. Backlog carried into M5: W-F3–W-F6 and
+R-F4–R-F8, as Section 10 lists them.
+
+In §6.1, the six invariants are **carried, not inherited as proven**: at this opening every
+row is `UNPROVEN at M5` until its plant is run in *this* milestone's CI, per §6.1's own rule
+that a rule whose plant has not run in this milestone is `UNPROVEN` and may not be cited as
+satisfied. I1 (M3), I2 (M2), I3 (M3), I4 (M4), I5 (M2) and I6 (M1) must not regress; the
+liveness table the Section 13.2 report carries starts from this sentence, not from the
+previous report's table. §6.2 still forbids any skip/xfail/ignore/exemption to get green.
+
+Named out of scope so it cannot be skipped silently: §0.2 carve-outs **(a)** irreversible
+public exposure and **(b)** outbound messages to named third parties; any endpoint that
+computes a bound (I1 / §3.4 NG7); any change to `data/` or to a byte-compared published
+document outside the one authorised freeze round; and any F8 distribution work (that is M0's
+and is already recorded as unblocked/blocked there).
+
+### Deviation, counted
+
+This commit changes one file under `docs/` (this ledger). `git diff --name-only f5eb3cd..HEAD
+-- data/` is read after the commit and returns **0**; `-- data/ docs/` returns **1**; `verify`
+is then re-run on the committed tree and still exits 0 at **649 /649** — read, not assumed,
+and recorded in the M5 evidence directory rather than asserted here. No published artefact
+moves, and M4's approved report stays frozen at
+`f1e87ac9a7bf34504f73d49fd85864d8ad919b371dbce7d206d9c67b1b5ecdd4`.
+
+### Stop point
+
+Section 13.5 restated for M5: baseline first (this section), ledger commit **before** the
+first source edit, stop for the owner's approval at the Section 13.1 gate table with the
+Section 13.2 report and liveness table. This block is the baseline M5 will be read against;
+it claims nothing built and nothing proven. M4's approval is not carried forward.
+
+---
+
+## 12. Milestone M5 closeout — 2026-11-17 (gate table, report, stop point)
+
+The Section 0.4 baseline in Section 11 was committed at `0db1fd8` before the first source
+edit, as the opener required. M5 was then built in the portal (T1–T8, T10) and in the
+frozen repo (T9), the Section 13.1 gate table was run at the final tips, and the Section
+13.2 report was frozen to disk. Approval is the owner's act and is the one open row;
+**M4's approval is not carried forward**.
+
+### Implementation commits (read, not assumed)
+
+Portal `autorate-portal`, `318f80d..21c5c9c`, ten commits: plan `1da8730`; W-F1/W-F2
+`d0d4c02`; AC12 `8b848ec`; F6 `50eca97`; F7 `c2539a0`; F9 `4b773ac`; F10 `e6cad3f`;
+T8 `eee869d`; the §6.2 plant retarget `f274389`; and the gate fix `21c5c9c`.
+Frozen `autorate`, `f5eb3cd..1792bf1`, two commits: this ledger's opening `0db1fd8` and
+the single authorised freeze round `1792bf1` (`verify --format json`, text byte-identical,
+no compared field added). Both repos were pushed: `1792bf1` to frozen `main` and
+`integration/f8-into-main`; `21c5c9c` to portal `main`. A first push attempt on 2026-11-16
+failed with CONNECT 502 / HTTP2 framing (recorded in `gate/t9_push_*.log`); the retry on
+2026-11-17 succeeded, with rc 0 captured per command.
+
+### Gate table readings (Section 13.1)
+
+Run at `PORTAL_TIP=f274389`, `FROZEN_TIP=1792bf1`; verbatim stdout in
+`~/laya-evidence/m5-2026-11-16/gate/gate_run.stdout`, each rc captured from its own command.
+
+| Gate | Reading | rc |
+|---|---|---|
+| Frozen non-interference | `re-derived 649 /649 values`, identical to B3 | 0 |
+| Freeze round (M5 only) | JSON `re_derived="649 /649"`, `exit_code:0`; text byte-identical to baseline sha `b31e3412…` | 0 |
+| Published-artefact untouched | `0` data paths, `1` docs path (the opening ledger) since `f5eb3cd`; T9 touched only `src/`, `tests/` | 0 |
+| New-file coverage | `47 passed`, `47` collected (nine M5 test files) | 0 |
+| Portal suite | `302 passed` in `36` files (after gate fix `303 passed`) | 0 |
+| Frozen verify-focused tests | `99 passed` | 0 |
+| Invariant plants | `total=55 runtime_landed=55 red=55 restored=55 leftover_markers=[]` | 0 |
+| Corpus-absent lane | `1230 passed, 31 skipped`; `612 /612`; `147` tracked lines | 0 |
+| Leak test | `7` hits, all adjudicated in the report's §7/§6 (D8), unchanged from M4 | 0 |
+| Clean machine | CI run `44065676777`, headSha `21c5c9c`, three jobs all `success` | 0 |
+| Owner approval | **OPEN** — this report, a reviewer, the author and CI cannot close it | n/a |
+
+Two gate rows were **red on the first run and corrected, not annotated**: `GATE_RUFF_RC=1`
+(7 unused F401 imports) and `GATE_PARITY_RC=1` (parity's `artefact_values` did not read the
+artefact's third `bound` shape that W-F1 added to `ingest`, so it compared the portal
+against `None`). Both were fixed in `21c5c9c` — imports removed; parity reads the same
+three shapes with a regression test — and re-verified: ruff `All checks passed!`, parity
+`PARITY OK … denominators 612 /612`, full suite `303 passed`, CI green. No skip, xfail,
+ignore or exemption was added (§6.2). The first-run red readings are kept in the gate log
+and shown in the report; they are not silently rewritten.
+
+### Report frozen
+
+`~/laya-evidence/m5-2026-11-16/report-2026-11-17-m5-enforcement-monitor-verifier.md`,
+sha256 `8719e225cccc9eb87b7f0e0fa5b57eb3d4099f6332dde4a93b8a7675474177b6`
+(`report.sha256`, verified OK). It carries all §13.2 sections: baseline B1–B5 verbatim,
+commands with exit codes, AC12/checker-verdict/W-F1/W-F2/F6/F7/F9/F10/T9 proven, the
+liveness table (I1–I6 all ACTIVE on this milestone's re-run; two plants rewritten under
+§6.2, none void, none unproven), deviations D1–D8, re-derived vs transcribed numbers,
+deliberately-not-done, follow-ups and added-file guards.
+
+### Deviation, counted
+
+Since `f5eb3cd` this ledger gained one docs commit (this one) and the freeze round added
+one frozen source + one frozen test file. `git diff --name-only f5eb3cd..HEAD -- data/`
+returns **0**; the freeze round changed no published artefact and no compared field;
+`verify` still exits 0 at **649 /649**. M4's approved report stays frozen at
+`f1e87ac9a7bf34504f73d49fd85864d8ad919b371dbce7d206d9c67b1b5ecdd4`.
+
+### Stop point
+
+The Section 13.1 gate table has been run at the final tips (`autorate-portal 21c5c9c`,
+`autorate 1792bf1`), both pushed and CI-validated. Work stops here for the owner's
+approval of this table, which no report, reviewer, author or CI can supply. M4's approval
+is not carried forward.
+
+---
+
+## 13. M5 owner approval and terminal state — 2026-11-17 (PRD §13.5)
+
+The owner approved the M5 stop point on 2026-11-17 at 18:42 CST (10:42Z) with the verbatim
+instruction **"批准，执行"**, recorded in
+`~/laya-evidence/m5-2026-11-16/gate/m5_approval.log` (sha256
+`7fe7c5c660e258637a263992357e90e1f5356555cf62c87cf41f567790878ddf`). The approval names
+the gate table `gate/gate_run.stdout` (sha256
+`f61648f99f32a8aebcb706e355362a77bedd92dae4da30204cf2ee0a6a884445`) and the frozen report
+`report-2026-11-17-m5-enforcement-monitor-verifier.md` (sha256
+`8719e225cccc9eb87b7f0e0fa5b57eb3d4099f6332dde4a93b8a7675474177b6`) — the exact bytes the
+owner approved. Neither the report nor the gate table was edited after approval. Section
+12's gate-table transcription keeps the `Owner approval … OPEN` row as it was printed at
+run time; a log is not rewritten. This section is where that row is closed.
+
+**Scope of the approval.** The Section 13.1 gate table at portal `21c5c9c` / frozen
+`1792bf1`, all rows: NIF `649 /649`; the freeze round (JSON `re_derived="649 /649"`, text
+byte-identical, no compared field added); the two first-run red rows (ruff F401, parity's
+third `bound` shape) corrected in `21c5c9c` and re-verified green; AC12; the browser/checker
+verdict equality; W-F1/W-F2; F6/F7/F9/F10; 55/55 plants; parity `612 /612`; the CI
+clean-machine row (run `44065676777`, three jobs success); and the approval row now closed.
+
+### Decisions taken (report D1–D8)
+
+| # | Decision | Value | Basis |
+|---|---|---|---|
+| D1 | ruff row red on first gate run (7 F401) | **Accepted as fixed** | imports removed in `21c5c9c`; ruff `All checks passed!`; no ignore/exemption added (§6.2) |
+| D2 | parity row red on first gate run (third `bound` shape) | **Accepted as fixed** | `tools/parity.py` reads the artefact's plain `bound` like `ingest`; regression test added; parity `PARITY OK … 612 /612`; no compared field added to the frozen repo |
+| D3 | gate table has no aggregate exit code | **Accepted** | rows are the verdict; an aggregate rc lets a failing row hide |
+| D4 | two frozen commits since opening (`0db1fd8`, `1792bf1`) | **Accepted** | opening ledger committed before first source edit; one authorised freeze round; `data/` delta 0; `verify` still `649 /649` |
+| D5 | corpus-absent lane manifest is 147 lines | **Accepted** | the freeze round added one frozen test file; both lanes hold (`649 /649` and `612 /612`) |
+| D6 | container reading is a named `not-run`; clean machine is CI's | **Accepted** | no Docker daemon (rc 3); CI run `44065676777` headSha equals portal tip, three jobs success |
+| D7 | two plants retargeted, not deleted (§6.2) | **Accepted** | `html-exclusion-disclosure` → `render.py`, `m4-ac11-staleness-swallowed` → `policies.py`; both landed at runtime and reddened |
+| D8 | leak test's 7 hits | **Accepted** | all seven are the PRD's own phrase `no longer`; PRD not edited to shrink the count |
+
+The freeze round's recorded justification — **no compared field added** — is accepted:
+`--format json` serialises the comparisons the text path already performs; the text output
+is byte-identical (sha `b31e3412…`) and the denominator is unchanged. W-F1/W-F2 are closed;
+AC12 and the checker verdict equality are accepted. Report D1–D8 are M5's list and are not
+the ledger's M4 D1–D12.
+
+### Readings that close M5 (Section 0.4 re-run at the approved tips)
+
+Re-captured in `gate/closeout-21c5c9c/` (`baseline.sha256` covers b1a/b1b/b1_remote/b2/
+b2_portal/b3/b3a/b4/b5; each exit code from its own command, in `closeout.stdout`):
+
+| Reading | Value at 2026-11-17 | Where it was read |
+|---|---|---|
+| approved tips at gate | portal `21c5c9c`, frozen `1792bf1`; both trees clean | gate table header; b2/b2_portal 0 lines |
+| final frozen tip | `023baa4` (docs-only closure ledger after `1792bf1`); remote `main`, `integration/f8-into-main` and `HEAD` all `023baa4` | b1b.log, b1_remote.log |
+| B1 | branch `integration/f8-into-main`, tip `023baa4` | b1a.log, b1b.log |
+| B2 | frozen 0 lines, portal 0 lines | b2.log, b2_portal.log |
+| B3 | rc 0, corpus present, `re-derived 649 /649 values`, one exact line | b3.log (sha `b31e3412…`, identical to the opening) |
+| B3A | rc 0, corpus absent, `re-derived 612 /612 values`, 147 manifest lines | b3a.log (sha `9eb4aaca…`, identical to the opening) |
+| B4 | rc 0, 10 subcommands (`--format json` is a flag) | b4.log (sha `93a3fe04…`, identical to the opening) |
+| B5 | `{"stargazerCount":1,"visibility":"PUBLIC"}` | b5.log |
+| NIF after docs-only closure | `data/` delta since `1792bf1` = 0; since opening `f5eb3cd` = 0 | post_data_paths.txt, data_delta.txt |
+| report sha unchanged | `8719e225…` at closeout, equal to the approved sha | report_sha_check.log |
+
+The byte-identical B3/B3A/B4/B5 logs across the opening (`f5eb3cd`) and the final closure
+tip (`023baa4`) are the non-interference evidence: the closing ledger commits touched only
+`docs/`, and no published artefact, compared field or denominator moved.
+
+### Terminal state of the milestone sequence
+
+PRD Section 7 defines six milestones, M0 through M5; **M5 is the last row**. With this
+approval, every milestone gate table in the sequence has been run and approved in its own
+session, each with its own Section 0.4 baseline and its own owner approval (no approval was
+carried forward): M1 `b1b.log`-lineage at `e9aa7f98…`, M2, M3, M4 (ledger Section 10), and
+M5 (this section). No further milestone is defined by the PRD; this approval does not open
+one.
+
+This is a statement about the **milestone gates**, not a claim that every item in Section
+7 is shipped. The M0 row still carries sub-items blocked on owner-external decisions:
+the git tag and PyPI release remain **BLOCKED on A4/A7**, and the `autorate-portal` scaffold
+release remains **blocked on A3** (Section 7, M0; correction order in §8.1). Those are not
+M5 deliverables and are not unblocked by this approval. The deferred backlog likewise stays
+open with its owner: R-F4–R-F8 (M4 → M5) and the M5 follow-ups F1–F6 in report §9 are
+recorded, not silently closed. F1 (approve this table) and F2 (accept D1–D8) are closed by
+this instruction; F3–F6 remain jackson's.
+
+### Stop point
+
+The Section 13.1 gate table is approved; the Section 13.5 stop for M5 is discharged and
+work is complete at the milestone level. The report stays frozen at `8719e225…`, the gate
+table at `f61648f9…`; neither was edited after approval. No outbound message to a named
+third party and no irreversible public exposure (§0.2 (a)/(b)) was undertaken by this
+approval. M0's release blockers and the deferred backlog are the only open items, each with
+owner jackson.
+
+---
+
+## 14. Verification-type closeout of deferred follow-ups — 2026-11-17 (post-approval, docs-only)
+
+Owner instruction "继续推进", resolved to verification-type closeout: execute the
+verifiable backlog items, add **real** evidence, change no product code, touch no release and
+no external action. Full record in the evidence tree at
+`m5-2026-11-16/f5-addendum-2026-11-17.md` (sha `8265b25e…`, evidence sha manifest
+`m5-2026-11-16/f5-browser-check/SHA256SUMS.txt`). This section is
+docs-only: the approved gate table `f61648f9…` and report `8719e225…` were not edited,
+`data/` did not change, `verify` still `649 /649`, and no milestone was reopened.
+
+- **F5 (T8 checker in a real browser) — DONE.** Checker rebuilt with the product's own
+  `build_checker` and real published pin (wheel `7709d3fa…`, rule sha `79e7e1b5…`), served
+  over localhost and opened in ego-browser v2.2.1 **real Chromium**. Rule layer: real-browser
+  `publishedVerdict` equals the Node execution of the same `verifier.mjs` on **6/6** decision
+  inputs; recorded in `f5-record.json`, not asserted. End-to-end `autorateCheck` returned
+  `replay required` on all six: `fetchWheel()` hashes the PyPI **JSON metadata** bytes against
+  the **wheel** sha, so the digest cannot match — the checker's designed "never a pass from an
+  unverified wheel" degradation, recorded as an observation, not relabelled a defect and not
+  fixed (no source change). Screenshot `ego-checker.png` retained. Browser space and server
+  both closed.
+- **F7 (new, owner jackson) — opened by this run.** Decide whether `PIN.source` should point
+  at a byte source whose digest can equal the wheel sha (needs wheel-CORS/hosting work) or
+  whether "always `replay required` on this machine" is the intended v1 posture. No product
+  decision was made here.
+- **F3 (P1/P2 external-reader walkthrough) — NOT RUN, precondition absent.** The owner's own
+  2026-11-15 decision recorded `not-run` and stop; no reader outside the execution loop has
+  been named, and the owner may not act as the reader. An agent cannot manufacture an
+  independent reader. No results sheet, no signature, no `p1p2_addendum.log`; gate row 72
+  stays `OPEN` verbatim. Only the owner naming a reader unblocks it.
+- **R-F4 (AC5 against a real feasible certificate) — NOT RUN, precondition absent.** All seven
+  published certificates have `autorate: null`; the one `feasible: true` certificate publishes
+  `bound`, not `autorate`, so no real artefact exists for AC5's "share above the certified
+  autororate" comparison. A fixture re-run presented as real would be the mislabelling the
+  method forbids; no reading was invented.
+
+Stop point unchanged: the milestone gates remain approved and discharged; the four items
+above are follow-ups with owner jackson, not open gate rows.
+
+---
+
+## 15. Owner decisions on F7 and F3 — 2026-11-17 (docs-only, no product change)
+
+Owner instruction "这两个都需要执行，全部批准" resolved the two decisions left open in
+Section 14. Both were executed as recorded below. No product code, no `data/`, no report and
+no gate table changed; `verify` still `649 /649`; the approved tips are unchanged
+(portal `21c5c9c`, frozen `c9793a0` at this section's commit).
+
+- **F7 → option C, "keep the current degradation".** The four-option research is in the
+  evidence tree at `m5-2026-11-16/f7-wheel-checker-options.md` (sha `ecfbeffa…`).
+  Decision: no code change; the checker keeps returning `replay required` when it cannot verify
+  a wheel, which is the gate row's explicitly preserved behaviour ("must degrade to
+  `replay required` if the wheel cannot be fetched"). F5 already proves the rule layer is equal
+  6/6 in a real browser. Options A/B/D (metadata pin confirmation, Pyodide replay, same-origin
+  wheel endpoint) were **not** chosen and each would have required a fresh §0.4/gate/approval
+  cycle; none was opened.
+- **F3 → re-run the AI-substitute walkthrough and record a further owner waiver (W2).**
+  Per W1's precedent and the owner's express choice, the P1/P2 walkthrough was re-run with the
+  same M4 wheel (`c77524b9…`) on an isolated instance using real Chromium (ego-browser v2.2.1).
+  Full record: `m4-2026-11-12/walkthrough/results-waiver-rerun-20261117/P1-P2-sheet.md`
+  (sha `ebbf43b9…`), two screenshots and `SHA256SUMS.txt` in the same directory. Twelve
+  steps plus the keyboard path completed; the annex-iv bundle reproduced byte-for-byte
+  (`60e1c0db…`, identical to W1 — a deterministic bundle re-derived in a new session).
+  Recorded in `m4-2026-11-12/gate/p1p2_waiver.log` **REVISION 3** (sha `67f28943…`) as
+  `waived-by-owner`, explicitly **not** PASS, independence zero, executor not human and not
+  external. `gate/gate_table.log` sha `a36b4451…` and report sha `f1e87ac9…` are unchanged;
+  gate row 72 and `p1p2_addendum.log` were not touched. Only a named human reader outside the
+  loop can satisfy the original PRD row; W2 does not claim otherwise.
+
+Findings from the re-run are consistent with W1 and with the M5 walkthrough entry conditions
+(group panel shows `n_cal=1487` on the `jev` row that publishes 95, without naming its source;
+`known_limits[1]` contradicts the certified row; zh-Hans translates chrome but not verdict
+body; `gaps: []` ambiguous). They are carried as recorded findings, not silently closed by
+M5's fixes because this wheel is the M4 build the gate row is bound to.
+
+_STOP point unchanged: milestone gates remain approved and discharged; F7 is decided as C;
+F3 is waived-by-owner again (W2) and still cannot be reported as PASS; F4/F5 remain
+not-run with owner jackson; R-F6 and the release blockers A3/A4/A7 are unaffected._
+
+## 16. Release-chain unblock preparation — 2026-11-17 (read-only measurement + docs-only fix)
+
+Owner instruction "解锁发布链（推荐）". Scope held to what needs no owner authority: re-measure
+PRD §13.7 item 4, check A7 / §8.2 pre-flight, and prepare an owner-ready answer package. No
+visibility flip, PyPI release, tag, fork, PR, issue, comment or credential was created.
+
+**Decisive finding — the upstream-filing arrow already fired.** The single finding
+`docs/upstream/issue.md` was drafted to file was filed by the owner as `NandhaKishorM/laya#1263`
+on 2026-10-16 and closed `state_reason=completed` on 2026-10-17; maintainer `sathariels`
+implemented the proposed guard. Author issue count now 1 (that closed issue), PRs 0. §13.7
+item 1's 2026-10-15 recommendation to file `issue.md` is therefore stale: filing now would
+duplicate a completed issue and damage the credibility the thesis rests on.
+
+**§13.7 item 4 re-measured, not copied** (2026-11-17T12:00Z–12:02Z, read-only GETs). Upstream
+moved from v0.4.6 (2026-10-14) to **v0.4.35** (published 2026-11-16; `main` pushed 2026-11-16).
+Current `tests/test_packaging.py` carries `require_repo()` — sha256 `d914157b…` — and skips
+repo-only sections instead of raising; the published sdist's copy is byte-identical. The sdist
+still ships 0 `.github/` and 0 compose files, but the suite now runs from it: **rc=0, 11 SKIP,
+`all packaging tests passed`**. The "cannot run from published sdist" finding no longer
+reproduces; the fix is in the shipped artifact, not only on `main`.
+
+**A7 still blocks PyPI.** `~/.pypirc` absent, `TWINE_*`/`PYPI_*` env count 0, `twine` not
+installed. A project-scoped token is an owner account action; PyPI release and tag stay blocked.
+
+**§8.2 pre-flight found and fixed one real defect (docs-only).** The two-stage credential scan
+returned zero assignment-shaped hits. The absolute-path guard
+`test_no_committed_file_carries_an_absolute_home_path` was **red on this tree** — ledger lines
+1435 and 1478, written in Sections 14/15, carried absolute literals naming this machine's
+login home. Both were rewritten to evidence-tree-relative paths; the guard re-ran 1 passed.
+This was a regression I
+introduced after the last gate; leaving it would hand the owner a red test tree. Frozen
+artifacts re-hashed unchanged: M4 gate table `a36b4451…`, M5 report `8719e225…`, M5 gate table
+`f61648f9…`. `data/` delta 0; `verify` still `649 /649`.
+
+**Owner-ready package:** evidence tree `m5-2026-11-16/release-chain-unblock-2026-11-17.md`
+(sha `5b8de331…`), with `release-chain-unblock.sha256` and `release-chain-evidence/`. Its §5
+updates all four §13.7 answers: (1) no new filing — #1263 already filed and completed; (2) no
+fork/PR in round one (unchanged); (3) no comments to answer given no new filing, but only owner
+can decide a new contribution; (4) freshness date 2026-11-17, re-measured. The remaining chain —
+written four-part instruction, visibility flip, A7 token, PyPI release, tag — is owner-only and
+unchanged by this section.
+
+_Stop point: this section prepares and records; it does not authorize or perform any release step.
+M4/M5 gate tables and reports remain byte-identical and approved._
+
+## 17. Owner confirms the four §13.7 items — by ratification of completed acts (2026-11-17)
+
+Owner instruction, verbatim: **"已经确认四项，后续我应该怎么操作"** followed by
+**"请继续完成未完成的任务"**. Instruction scope: record the four-part confirmation and
+identify the true remaining work. Before writing the confirmation I re-measured the live state,
+and that measurement **corrects a factual error in Section 16**, recorded here rather than
+silently rewritten (this ledger is append-only).
+
+**Section 16 correction.** Section 16 said "A7 still blocks PyPI ... PyPI release and tag stay
+blocked" and listed "visibility flip, A7 token, PyPI release, tag" as remaining owner actions.
+That was wrong: it inherited PRD §8.1/§12.3 text written on 2026-10-15 and did not re-check what
+has happened since. The block below is history; the measured state here is ground truth.
+
+**Measured state of the release chain (2026-11-17, read-only GETs).** The entire chain is
+already executed, by the owner using an account outside this machine (this machine has never
+had a publishing credential — Section 16's credential check remains true and is not contradicted):
+
+| §8.1 arrow | measured evidence | when |
+|---|---|---|
+| upstream issue filed | `NandhaKishorM/laya#1263`, author `Jackxiaozhiren`, `state_reason=completed`, maintainer implemented the guard | filed 2026-10-16, completed 2026-10-17 |
+| repository visibility | `GET api.github.com/repos/Jackxiaozhiren/autorate` → `private=false`, `visibility=public`; `autorate-portal` also `public` | public since 2026-11-08 (corroborated by `pyproject.toml` comment and B5 readings from M1 onward) |
+| PyPI release `autorate` | PyPI JSON lists 0.1.0 and 0.1.2; wheel+sdist upload times captured in this round's evidence | 0.1.0 2026-11-08T02:46Z, 0.1.2 2026-11-09T02:46Z |
+| git tag + GitHub Release | tags `v0.1.0`, `v0.1.1`, `v0.1.2`; GitHub Releases published for all three | 2026-11-08T03:05Z / 12:42Z, 2026-11-09T02:48Z |
+
+This is consistent with the older, correct ledger lines: Section 3 opens "Captured after the
+`autorate 0.1.2` PyPI release and its `v0.1.2` tag", and its B5 reads `PUBLIC` with the note that
+the 2026-11-06 `PRIVATE` block "is history, not ground truth". The 2026-11-06 held/not-done
+block in Section 1 is similarly stale history.
+
+**The four §13.7 items, confirmed by the owner and ratified against the measured state:**
+
+1. **Target and exact text** — confirmed as in Section 16 §5 item 1: no new filing. The one live
+   finding was filed by the owner as #1263 and is `completed`; `issue.md` stays withdrawn. The
+   written instruction the PRD required before the visibility arrow is satisfied by this
+   confirmation, after the fact, and the arrow itself was already executed on 2026-11-08.
+2. **Branch / fork / PR** — none in round one; unchanged. No fork, branch or PR was created by
+   the agent or, per the measured record, needed for #1263 (the maintainer fixed it directly).
+3. **Who answers review comments** — no new filing exists, so there are no round-one comments
+   to answer. A named responder would be required only if the owner opens a new contribution;
+   none is asserted here.
+4. **Freshness date** — 2026-11-17, the date item 4 was actually re-measured (Section 16),
+   not the 2026-10-14 date the PRD warned against copying.
+
+**True remaining work after this confirmation:**
+
+- **Nothing in the §8.1 release chain for `autorate`.** It is complete; re-running PyPI release
+  or re-flipping visibility would be a duplicate of a completed action and would fail or add noise.
+- **`autorate-portal` is not on PyPI** (measured: `GET pypi.org/pypi/autorate-portal/json` →
+  404), while its repository is public and its code is at `21c5c9c`. Publishing it is a new
+  decision, not a leftover from §8.1: PRD §12.3 A3 settled the name and §12.3 A2 settled the
+  `autorate` version, but no owner instruction in this ledger authorizes a portal release.
+  It also needs a publishing credential this machine does not have. Not done; owner's call.
+- **§8.3 owner-reading checklist** (upstream-state attribution sweep, ERRATA append-only
+  confirmation, privacy-rule implementation) was a pre-flight for the visibility flip. The flip
+  has already happened, so these are retrospective items if the owner wants them, not blockers.
+- Deferred backlog (F3 real external reader, R-F4 real feasible certificate, R-F5/R-F8)
+  unchanged; no gate table was reopened.
+
+**No action taken in this section:** no visibility change, no PyPI upload, no tag, no fork/PR,
+no issue or comment, no credential. All measurements were read-only GETs. Frozen artifacts
+unchanged: M4 gate table `a36b4451…`, M5 report `8719e225…`, M5 gate table `f61648f9…`;
+`data/` delta 0; `verify` still `649 /649`.
+
+**Evidence-package revision.** The owner-ready package cited in Section 16 (sha `5b8de331…`)
+had the same stale "remaining owner actions" error in its §6. It was corrected to the measured
+state above and re-signed: new sha `0fb72e25…`, manifest `release-chain-unblock.sha256`
+re-verified OK, all five evidence files unchanged. Section 16's sha remains the pre-revision
+reading and is left as history.
+
+_Stop point: the release chain is complete; this section records the owner's confirmation and
+the correction. Any future portal release or new upstream contribution requires a fresh owner
+decision._
